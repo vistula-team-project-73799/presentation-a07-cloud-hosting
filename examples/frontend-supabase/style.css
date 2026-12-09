@@ -1,0 +1,54 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 0 10px;
+}
+
+#task-form input,
+#task-form select,
+#category-form input,
+#filters select {
+  padding: 6px;
+  margin-right: 5px;
+}
+
+#filters {
+  margin: 10px 0;
+}
+
+#filters label {
+  margin-right: 10px;
+}
+
+.task-item {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.task-item.done .task-title {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.task-title {
+  margin: 0 0 4px;
+}
+
+.task-category {
+  display: inline-block;
+  background: #eef2ff;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+
+.task-item button {
+  margin-right: 5px;
+}
+
+#status-message {
+  color: #c00;
+}

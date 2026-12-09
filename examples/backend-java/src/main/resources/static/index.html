@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager (Spring Boot)</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 30px auto; padding: 0 12px; }
+    form, .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    input, select, button { padding: 6px; }
+    .task { border: 1px solid #ccc; border-radius: 6px; padding: 10px; margin-bottom: 8px; }
+    .task.done h3 { text-decoration: line-through; color: gray; }
+    .task h3 { margin: 0 0 4px; }
+    .badge { background: #eef2ff; border-radius: 4px; padding: 2px 6px; font-size: 13px; }
+    #status { color: #c00; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <h1>Task Manager</h1>
+  <p>Spring Boot REST API · Student ID: <span id="student-id">…</span></p>
+
+  <form id="task-form">
+    <input id="title" placeholder="Task title" required>
+    <input id="description" placeholder="Description">
+    <select id="category" required></select>
+    <button type="submit">Add task</button>
+  </form>
+
+  <div class="filters">
+    <input id="filter-title" placeholder="Filter by title">
+    <select id="filter-category"><option value="">All categories</option></select>
+    <select id="filter-completed">
+      <option value="">All statuses</option>
+      <option value="false">Incomplete</option>
+      <option value="true">Completed</option>
+    </select>
+  </div>
+
+  <p id="status"></p>
+  <div id="tasks"></div>
+
+<script>
+// This page uses the SAME REST API as Postman/curl, so the GUI and the API share the same data.
+const $ = id => document.getElementById(id);
+
+async function api(path, options = {}) {
+  const res = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...options });
+  if (res.status === 204) return null;
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.message + ' (' + res.status + ')');
+  return body;
+}
+
+function show(msg) { $('status').textContent = msg; }
+
+async function loadCategories() {
+  const categories = await api('/api/categories');
+  [['category', null], ['filter-category', 'All categories']].forEach(([id, firstLabel]) => {
+    const select = $(id);
+    select.innerHTML = '';
+    if (firstLabel) select.append(new Option(firstLabel, ''));
+    // new Option(text, value) sets text safely (no HTML injection)
+    categories.forEach(c => select.append(new Option(c.name, c.id)));
+  });
+}
+
+async function loadTasks() {
+  const params = new URLSearchParams();
+  if ($('filter-title').value.trim()) params.set('title', $('filter-title').value.trim());
+  if ($('filter-category').value) params.set('categoryId', $('filter-category').value);
+  if ($('filter-completed').value) params.set('completed', $('filter-completed').value);
+  try {
+    const tasks = await api('/api/tasks?' + params);
+    render(tasks);
+    show('');
+  } catch (e) { show('Error: ' + e.message); }
+}
+
+function render(tasks) {
+  const list = $('tasks');
+  list.innerHTML = '';
+  if (tasks.length === 0) { list.textContent = 'No tasks.'; return; }
+  tasks.forEach(task => {
+    const div = document.createElement('div');
+    div.className = 'task' + (task.completed ? ' done' : '');
+    const h3 = document.createElement('h3');
+    h3.textContent = task.title;
+    const meta = document.createElement('p');
+    meta.innerHTML = '<span class="badge"></span> ';
+    meta.firstChild.textContent = task.categoryName || 'No category';
+    meta.append(task.description || '');
+    const toggle = document.createElement('button');
+    toggle.textContent = task.completed ? 'Mark incomplete' : 'Mark complete';
+    toggle.onclick = () => save(task.id, { ...task, completed: !task.completed });
+    const del = document.createElement('button');
+    del.textContent = 'Delete';
+    del.onclick = () => remove(task.id);
+    div.append(h3, meta, toggle, del);
+    list.appendChild(div);
+  });
+}
+
+async function save(id, task) {
+  try {
+    await api('/api/tasks/' + id, { method: 'PUT', body: JSON.stringify({
+      title: task.title, description: task.description, completed: task.completed, categoryId: task.categoryId }) });
+    loadTasks();
+  } catch (e) { show('Error: ' + e.message); }
+}
+
+async function remove(id) {
+  try { await api('/api/tasks/' + id, { method: 'DELETE' }); loadTasks(); }
+  catch (e) { show('Error: ' + e.message); }
+}
+
+$('task-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    await api('/api/tasks', { method: 'POST', body: JSON.stringify({
+      title: $('title').value, description: $('description').value,
+      completed: false, categoryId: Number($('category').value) }) });
+    $('task-form').reset();
+    loadTasks();
+  } catch (err) { show('Error: ' + err.message); }
+});
+
+['filter-title', 'filter-category', 'filter-completed'].forEach(id => $(id).addEventListener('input', loadTasks));
+
+(async function init() {
+  try {
+    const info = await api('/api/info');
+    $('student-id').textContent = info.studentId;
+    await loadCategories();
+    await loadTasks();
+  } catch (e) { show('Error: ' + e.message); }
+})();
+</script>
+</body>
+</html>
