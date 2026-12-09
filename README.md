@@ -11,8 +11,8 @@ We build **one task manager application in two architectures** and compare them:
 
 | Student | Student ID | GitHub | Contribution |
 |---|---|---|---|
-| Xiang Deng | **73799** | [vistula-team-project-73799](https://github.com/vistula-team-project-73799) | Both applications (frontend + Supabase schema/RLS, Spring Boot REST API with validation, error handling and 15 tests), Railway deployment, slides for parts 2–4, code walkthrough and demos |
-| Teammate | **72011** | [vistula-team-project-72011](https://github.com/vistula-team-project-72011) | Theory part (hosting, cloud models, BaaS, REST, TLS, CORS, authentication, RLS, configuration), statistics page ([PR #1](https://github.com/vistula-team-project-73799/vistula-task-manager-extended/pull/1)) and statistics endpoint ([PR #1](https://github.com/vistula-team-project-73799/First-Java-CRUD-REST/pull/1)), deck review |
+| Student 73799 | **73799** | [vistula-team-project-73799](https://github.com/vistula-team-project-73799) | Both applications (frontend + Supabase schema/RLS, Spring Boot REST API with validation, error handling and 15 tests), Railway deployment, slides for parts 2–4, code walkthrough and demos |
+| Student 72011 | **72011** | [vistula-team-project-72011](https://github.com/vistula-team-project-72011) | Theory part (hosting, cloud models, BaaS, REST, TLS, CORS, authentication, RLS, configuration), statistics page ([PR #1](https://github.com/vistula-team-project-73799/vistula-task-manager-extended/pull/1)) and statistics endpoint ([PR #1](https://github.com/vistula-team-project-73799/First-Java-CRUD-REST/pull/1)), deck review |
 | Both | | | Architecture comparison, pull request reviews in both directions, conclusions, recording |
 
 ## Links
