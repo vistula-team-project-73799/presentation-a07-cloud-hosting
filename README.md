@@ -18,7 +18,7 @@ We build **one task manager application in two architectures** and compare them:
 ## Links
 
 - GitHub repository: https://github.com/vistula-team-project-73799/presentation-a07-cloud-hosting
-- YouTube recording: **TODO – add link after upload**
+- YouTube recording (2:03:42, unlisted): https://www.youtube.com/watch?v=j8Hw2TrX1P4
 - PowerPoint (editable, with speaker notes): [presentation.pptx](presentation.pptx) – direct link: https://github.com/vistula-team-project-73799/presentation-a07-cloud-hosting/blob/main/presentation.pptx
 - PDF viewing copy: [presentation.pdf](presentation.pdf)
 - Hosted demo, architecture 1 (GitHub Pages + Supabase): https://vistula-team-project-73799.github.io/vistula-task-manager-extended/
@@ -39,12 +39,12 @@ After the presentation you should be able to explain:
 
 | Part | Topic | Speaker | Slides | Video |
 |---|---|---|---|---|
-| 0 | Introduction, team, objectives | 73799 | 1–5 | TODO |
-| 1 | Theory: hosting, cloud models, BaaS, REST, TLS, CORS, authN/authZ, API keys, RLS, configuration | 72011 | 6–24 | TODO |
-| 2 | Architecture: two request paths, shared schema, comparison of path, secrets, boundary, operations | 73799 | 25–35 | TODO |
-| 3 | Code and demos: JavaScript + Supabase, Spring Boot layers, validation, errors, JDBC vs REST | 73799 (+72011) | 36–51 | TODO |
-| 4 | Deployment and testing: GitHub Pages, Railway, Supabase pooler, MockMvc tests, CI | 72011 + 73799 | 52–58 | TODO |
-| 5 | Conclusions: when to choose which, limitations, lessons, summary | both | 59–64 | TODO |
+| 0 | Introduction, team, objectives | 73799 | 1–5 | see video |
+| 1 | Theory: hosting, cloud models, BaaS, REST, TLS, CORS, authN/authZ, API keys, RLS, configuration | 72011 | 6–24 | see video |
+| 2 | Architecture: two request paths, shared schema, comparison of path, secrets, boundary, operations | 73799 | 25–35 | see video |
+| 3 | Code and demos: JavaScript + Supabase, Spring Boot layers, validation, errors, JDBC vs REST | 73799 (+72011) | 36–51 | see video |
+| 4 | Deployment and testing: GitHub Pages, Railway, Supabase pooler, MockMvc tests, CI | 72011 + 73799 | 52–58 | see video |
+| 5 | Conclusions: when to choose which, limitations, lessons, summary | both | 59–64 | see video |
 
 ## Repository structure
 
